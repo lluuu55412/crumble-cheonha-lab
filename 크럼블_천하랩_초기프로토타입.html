@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크럼블 천하랩</title>
+<style>
+:root{--bg:#0c1018;--panel:#151d2b;--panel2:#1c2738;--line:#2b3a50;--text:#edf3ff;--muted:#9baac0;--gold:#f0bd62;--cyan:#70d7df;--red:#ff7d83;--green:#8be0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#24344d 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0d1420ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.5px;font-size:21px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f5d07b,#b66d36);display:grid;place-items:center;color:#17202d;font-size:23px;box-shadow:0 5px 22px #d79a4b44}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav button,.mobilemenu{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:700}nav button.active,nav button:hover{background:var(--panel2);color:var(--gold)}
+main{padding:30px 0 70px}.hero{padding:30px;border:1px solid #3a4a61;border-radius:20px;background:linear-gradient(120deg,#1b2b40,#17202e 65%,#2b2631);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%;right:-60px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:9px 0}.hero p{color:#b8c5d7;max-width:650px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:4px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 13px;gap:12px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{min-height:160px;cursor:pointer;transition:.18s}.feature:hover{transform:translateY(-3px);border-color:#667b99}.feature .ico{font-size:26px}.feature h3{margin:10px 0 5px}.feature p{margin:0;color:var(--muted);font-size:13px}
+.page{display:none}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}input,select{width:100%;background:#0e1622;color:var(--text);border:1px solid #35465e;border-radius:9px;padding:11px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan)}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,#f2c879,#c58a45);color:#1c2430;font-weight:900;cursor:pointer;margin-top:13px}.btn.secondary{background:#2b3b52;color:var(--text);border:1px solid #465a75}
+.result{margin-top:15px;padding:15px;border-radius:12px;background:#0e1723;border:1px solid #35465e}.result strong{color:var(--gold)}.tag{display:inline-block;background:#293b50;color:#a9dce2;border-radius:20px;padding:3px 9px;font-size:12px;margin:3px 4px 3px 0}
+.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#30291d;color:#e8d5af;border-radius:5px;font-size:13px;margin:14px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+@media(max-width:800px){.top{height:auto;min-height:70px;align-items:flex-start;flex-direction:column;padding-top:13px;padding-bottom:10px}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:0 14px}.hero{padding:22px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><div class="logo">✦</div><div>크럼블 천하랩 <small style="display:block;font-size:10px;color:var(--muted);letter-spacing:2px">COOKIE RUN : CRUMBLE LAB</small></div></div>
+<nav id="nav">
+<button class="active" data-page="home">홈</button><button data-page="cookies">쿠키 도감</button><button data-page="teams">조합 추천</button><button data-page="stages">스테이지</button><button data-page="other">이면</button><button data-page="guild">길드 토벌전</button><button data-page="tools">계산 도구</button>
+</nav></div></header>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="hero"><div class="eyebrow">COMMUNITY DATABASE & STRATEGY LAB</div><h1>크럼블 공략의 모든 것,<br>천하랩에서 연구하다.</h1><p>쿠키 정보부터 조합 연구, 스테이지·이면 공략, 길드 토벌전 시뮬레이션까지. 함께 데이터를 쌓고 더 나은 공략을 찾아보세요.</p></div>
+<div class="stats"><div class="stat"><small>데이터베이스</small><strong>준비 중</strong></div><div class="stat"><small>스테이지 공략</small><strong>준비 중</strong></div><div class="stat"><small>추천 조합</small><strong>준비 중</strong></div><div class="stat"><small>토벌전 시뮬레이터</small><strong>베타</strong></div></div>
+<div class="section-head"><div><h2>천하랩 주요 기능</h2><p>카드를 선택해 해당 연구실로 이동할 수 있어요.</p></div></div>
+<div class="grid">
+<div class="card feature" data-go="cookies"><div class="ico">📚</div><h3>쿠키 도감</h3><p>쿠키별 능력치·스킬·역할·추천 세팅을 정리합니다.</p></div>
+<div class="card feature" data-go="teams"><div class="ico">🧩</div><h3>조합 연구소</h3><p>콘텐츠별 추천 파티와 조합 시너지를 확인합니다.</p></div>
+<div class="card feature" data-go="stages"><div class="ico">⚔️</div><h3>스테이지 공략</h3><p>권장 전투력과 보스 정보, 공략 메모를 관리합니다.</p></div>
+<div class="card feature" data-go="other"><div class="ico">🌀</div><h3>이면 공략</h3><p>이면별 권장 전투력·보스·추천 조합을 정리합니다.</p></div>
+<div class="card feature" data-go="guild"><div class="ico">🐉</div><h3>길드 토벌전</h3><p>가상 전투 조건으로 피해량을 비교하는 시뮬레이터입니다.</p></div>
+<div class="card feature" data-go="tools"><div class="ico">🧮</div><h3>계산 도구</h3><p>전투력·명중 등 계산기 기능을 확장할 공간입니다.</p></div>
+</div>
+</section>
+<section id="cookies" class="page">
+<div class="section-head"><div><h2>쿠키 도감</h2><p>쿠키 데이터베이스 — 실제 게임 데이터 입력 전 기본 틀</p></div></div>
+<div class="panel"><div class="notice">현재 도감은 입력 구조만 마련된 상태입니다. 쿠키 이름·스킬·수치 등 검증된 데이터를 추가해야 정확한 검색이 가능합니다.</div><div class="formgrid"><div><label>쿠키 이름 검색</label><input id="cookieSearch" placeholder="쿠키 이름"></div><div><label>역할</label><select id="cookieRole"><option value="">전체 역할</option><option>공격형</option><option>방어형</option><option>지원형</option><option>회복형</option></select></div><div><label>속성</label><select><option>전체 속성</option><option>화염</option><option>물</option><option>대지</option><option>바람</option><option>빛</option><option>어둠</option></select></div></div><div class="result" id="cookieResult">등록된 쿠키 데이터가 없습니다. 검증된 데이터가 추가되면 이곳에 표시됩니다.</div></div>
+</section>
+<section id="teams" class="page">
+<div class="section-head"><div><h2>조합 추천 연구소</h2><p>콘텐츠와 보유 쿠키에 맞는 파티를 구성하는 영역입니다.</p></div></div>
+<div class="panel"><div class="notice">추천 조합은 실제 쿠키 성능과 콘텐츠 기믹 데이터가 확보된 뒤 제공해야 합니다. 아래는 향후 필터 구조입니다.</div><div class="formgrid"><div><label>콘텐츠</label><select><option>일반 스테이지</option><option>이면</option><option>길드 토벌전</option><option>보스전</option></select></div><div><label>전략 유형</label><select><option>균형형</option><option>폭딜형</option><option>생존형</option><option>지속 피해형</option></select></div><div><label>보유 쿠키</label><input placeholder="쿠키 이름을 쉼표로 구분"></div></div><button class="btn" onclick="alert('쿠키 데이터와 조합 평가 기준이 등록되면 추천 기능이 작동합니다.')">조합 찾기</button></div>
+<div class="panel"><h3>조합 데이터 형식</h3><table><tr><th>항목</th><th>설명</th></tr><tr><td>추천 콘텐츠</td><td>스테이지 / 이면 / 토벌전</td></tr><tr><td>핵심 쿠키</td><td>조합의 중심 역할</td></tr><tr><td>대체 쿠키</td><td>보유 상황에 따른 교체 후보</td></tr><tr><td>운용 방법</td><td>스킬 순서 및 전투 운영</td></tr></table></div>
+</section>
+<section id="stages" class="page">
+<div class="section-head"><div><h2>스테이지 공략실</h2><p>스테이지별 권장 전투력과 보스 정보를 관리합니다.</p></div></div>
+<div class="panel"><div class="formgrid"><div><label>챕터</label><input id="stageChapter" type="number" min="1" placeholder="예: 1"></div><div><label>스테이지</label><input id="stageNo" type="number" min="1" placeholder="예: 1"></div><div><label>권장 전투력</label><input id="stagePower" placeholder="게임 내 표기값"></div></div><div class="formgrid" style="margin-top:13px"><div><label>보스 이름</label><input id="stageBoss" placeholder="보스 이름"></div><div><label>보스 특징</label><input id="stageTrait" placeholder="속성·패턴·기믹"></div><div><label>추천 조합</label><input id="stageTeam" placeholder="쿠키 이름"></div></div><button class="btn" onclick="addRecord('stage')">내 브라우저에 기록 추가</button><div id="stageRecords" class="result">아직 추가된 기록이 없습니다.</div><div class="notice">입력한 기록은 현재 브라우저에만 저장됩니다. 공식 게임 데이터와 자동 연동되지는 않습니다.</div></div>
+</section>
+<section id="other" class="page">
+<div class="section-head"><div><h2>이면 공략실</h2><p>이면 콘텐츠의 권장 전투력·보스·추천 조합을 기록합니다.</p></div></div>
+<div class="panel"><div class="formgrid"><div><label>이면 구역</label><input id="otherArea" placeholder="구역 이름"></div><div><label>단계</label><input id="otherNo" placeholder="단계"></div><div><label>권장 전투력</label><input id="otherPower" placeholder="게임 내 표기값"></div></div><div class="formgrid" style="margin-top:13px"><div><label>보스</label><input id="otherBoss" placeholder="보스 이름"></div><div><label>보스 기믹</label><input id="otherTrait" placeholder="주요 패턴"></div><div><label>추천 조합</label><input id="otherTeam" placeholder="쿠키 이름"></div></div><button class="btn" onclick="addRecord('other')">내 브라우저에 기록 추가</button><div id="otherRecords" class="result">아직 추가된 기록이 없습니다.</div></div>
+</section>
+<section id="guild" class="page">
+<div class="section-head"><div><h2>길드 토벌전 시뮬레이터</h2><p>입력한 가정값으로 피해량을 비교하는 초기 계산기입니다.</p></div></div>
+<div class="panel"><div class="notice">베타 시뮬레이터: 실제 게임의 방어력 공식·스킬 계수·버프 중첩 규칙이 확인되지 않았으므로 아래 계산은 단순 가정 모델입니다. 실제 기록과 대조해 보정해야 합니다.</div>
+<div class="formgrid"><div><label>쿠키 기본 공격력</label><input id="atk" type="number" min="0" value="100000"></div><div><label>스킬 계수 (%)</label><input id="ratio" type="number" min="0" value="300"></div><div><label>공격 횟수</label><input id="hits" type="number" min="1" value="10"></div><div><label>피해 증가 (%)</label><input id="bonus" type="number" value="0"></div><div><label>치명타 확률 (%)</label><input id="crit" type="number" min="0" max="100" value="20"></div><div><label>치명타 피해 배율 (%)</label><input id="critDmg" type="number" min="100" value="150"></div></div>
+<button class="btn" onclick="simulate()">예상 피해량 계산</button><div id="guildResult" class="result">전투 조건을 입력하고 계산을 눌러주세요.</div></div>
+</section>
+<section id="tools" class="page">
+<div class="section-head"><div><h2>계산 도구</h2><p>전투력·명중·피해량 등 분석 도구를 추가할 예정입니다.</p></div></div>
+<div class="panel"><h3>전투력 비교 메모</h3><div class="formgrid"><div><label>현재 전투력</label><input id="currentPower" type="number" placeholder="숫자 입력"></div><div><label>목표 전투력</label><input id="targetPower" type="number" placeholder="숫자 입력"></div><div><label>단위</label><select id="powerUnit"><option>원 단위 숫자</option><option>억 단위 숫자</option></select></div></div><button class="btn" onclick="powerDiff()">차이 계산</button><div id="powerResult" class="result">현재 전투력과 목표 전투력을 입력하세요.</div></div>
+</section>
+</main>
+<footer><div class="wrap">크럼블 천하랩 · 비공식 팬 제작 프로젝트 · 게임 데이터와 상표의 권리는 각 권리자에게 있습니다.</div></footer>
+<script>
+const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('nav button')];
+function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>go(x.dataset.go)));
+function getRecords(k){try{return JSON.parse(localStorage.getItem('chlab_'+k)||'[]')}catch(e){return []}}
+function addRecord(k){
+ let ids=k==='stage'?['stageChapter','stageNo','stagePower','stageBoss','stageTrait','stageTeam']:['otherArea','otherNo','otherPower','otherBoss','otherTrait','otherTeam'];
+ let vals=ids.map(id=>document.getElementById(id).value.trim());
+ if(vals.some(v=>!v)){alert('모든 항목을 입력해 주세요.');return}
+ let list=getRecords(k);list.push(vals);localStorage.setItem('chlab_'+k,JSON.stringify(list));renderRecords(k);
+}
+function renderRecords(k){let el=document.getElementById(k==='stage'?'stageRecords':'otherRecords'),list=getRecords(k);if(!list.length){el.textContent='아직 추가된 기록이 없습니다.';return}
+ el.innerHTML='<table><tr>'+ (k==='stage'?['챕터','스테이지','권장 전투력','보스','특징','추천 조합']:['구역','단계','권장 전투력','보스','기믹','추천 조합']).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+list.map(r=>'<tr>'+r.map(v=>'<td>'+escapeHtml(v)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function simulate(){let a=+atk.value,r=+ratio.value/100,h=+hits.value,b=+bonus.value/100,c=+crit.value/100,cd=+critDmg.value/100;if([a,r,h,b,c,cd].some(x=>!Number.isFinite(x))||a<0||h<1||c<0||c>1){guildResult.textContent='입력값을 확인해 주세요.';return}let base=a*r*h*(1+b),expected=base*(1+c*(cd-1));guildResult.innerHTML='<strong>단순 기대 피해량: '+Math.round(expected).toLocaleString('ko-KR')+'</strong><p class="muted">일반 피해 기준 '+Math.round(base).toLocaleString('ko-KR')+' · 치명타 기대값 반영 · 실제 게임 공식과 다를 수 있습니다.</p>'}
+function powerDiff(){let a=+currentPower.value,b=+targetPower.value;if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){powerResult.textContent='전투력을 올바르게 입력하세요.';return}let d=b-a;powerResult.innerHTML=d>0?'목표까지 <strong>'+d.toLocaleString('ko-KR')+'</strong> 만큼 더 필요합니다.':d<0?'목표보다 <strong>'+(-d).toLocaleString('ko-KR')+'</strong> 높습니다.':'목표 전투력에 도달했습니다.'}
+renderRecords('stage');renderRecords('other');
+</script>
+</body></html>
