@@ -3,97 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1019">
 <title>크럼블 천하랩</title>
 <style>
-:root{--bg:#0c1018;--panel:#151d2b;--panel2:#1c2738;--line:#2b3a50;--text:#edf3ff;--muted:#9baac0;--gold:#f0bd62;--cyan:#70d7df;--red:#ff7d83;--green:#8be0ad}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#24344d 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0d1420ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.wrap{max-width:1180px;margin:auto;padding:0 22px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.5px;font-size:21px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#f5d07b,#b66d36);display:grid;place-items:center;color:#17202d;font-size:23px;box-shadow:0 5px 22px #d79a4b44}
-nav{display:flex;gap:5px;flex-wrap:wrap}nav button,.mobilemenu{border:0;background:transparent;color:var(--muted);padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:700}nav button.active,nav button:hover{background:var(--panel2);color:var(--gold)}
-main{padding:30px 0 70px}.hero{padding:30px;border:1px solid #3a4a61;border-radius:20px;background:linear-gradient(120deg,#1b2b40,#17202e 65%,#2b2631);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%;right:-60px;top:-100px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:9px 0}.hero p{color:#b8c5d7;max-width:650px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:4px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 0 13px;gap:12px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:0;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{min-height:160px;cursor:pointer;transition:.18s}.feature:hover{transform:translateY(-3px);border-color:#667b99}.feature .ico{font-size:26px}.feature h3{margin:10px 0 5px}.feature p{margin:0;color:var(--muted);font-size:13px}
-.page{display:none}.page.active{display:block}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
-.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}input,select{width:100%;background:#0e1622;color:var(--text);border:1px solid #35465e;border-radius:9px;padding:11px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--cyan)}
-.btn{border:0;border-radius:9px;padding:11px 16px;background:linear-gradient(135deg,#f2c879,#c58a45);color:#1c2430;font-weight:900;cursor:pointer;margin-top:13px}.btn.secondary{background:#2b3b52;color:var(--text);border:1px solid #465a75}
-.result{margin-top:15px;padding:15px;border-radius:12px;background:#0e1723;border:1px solid #35465e}.result strong{color:var(--gold)}.tag{display:inline-block;background:#293b50;color:#a9dce2;border-radius:20px;padding:3px 9px;font-size:12px;margin:3px 4px 3px 0}
-.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#30291d;color:#e8d5af;border-radius:5px;font-size:13px;margin:14px 0}
-table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
-footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
-@media(max-width:800px){.top{height:auto;min-height:70px;align-items:flex-start;flex-direction:column;padding-top:13px;padding-bottom:10px}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.wrap{padding:0 14px}.hero{padding:22px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.stat strong{font-size:20px}}
+:root{color-scheme:dark;--bg:#0b1019;--panel:#141d2b;--panel2:#1c293b;--line:#2b3c53;--text:#edf3ff;--muted:#9aaac0;--gold:#f2c875;--cyan:#78dce4;--green:#8be0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#263a55 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:10;background:#0b121eeF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}.top{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{font-size:20px;font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#f7d98b,#bd793d);display:grid;place-items:center;color:#182131;font-size:22px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted)}
+nav{display:flex;gap:4px;overflow:auto;max-width:100%}nav button{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:9px 11px;border-radius:9px;font-weight:750;cursor:pointer}nav button.active,nav button:hover{background:var(--panel2);color:var(--gold)}
+main{padding:25px 0 65px}.page{display:none}.page.active{display:block}
+.hero{padding:27px;border:1px solid #3a4c64;border-radius:18px;background:linear-gradient(115deg,#1c3048,#172130 68%,#302738);position:relative;overflow:hidden}.eyebrow{font-size:11px;color:var(--gold);font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.18;margin:9px 0}.hero p{color:#bac8da;max-width:680px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 25px}.stat,.panel,.feature{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:3px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 13px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{min-height:145px;cursor:pointer}.feature:hover{border-color:#778eac;transform:translateY(-2px)}.feature .ico{font-size:25px}.feature h3{margin:8px 0 3px}.feature p{margin:0;color:var(--muted);font-size:13px}
+.btn{border:1px solid transparent;border-radius:9px;padding:10px 14px;background:linear-gradient(135deg,#f2cd80,#c18a48);color:#182131;font-weight:850;cursor:pointer}.btn.secondary{background:#26364b;border-color:#405570;color:var(--text)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{padding:10px 13px;border-left:3px solid var(--gold);background:#30291f;color:#e8d8b6;border-radius:6px;font-size:13px;margin:12px 0}
+input,select,textarea{width:100%;background:#0d1623;color:var(--text);border:1px solid #354963;border-radius:9px;padding:11px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:1px solid var(--cyan);border-color:var(--cyan)}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:9px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:13px 0}.toolbar-left,.toolbar-right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cookie-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:13px}.cookie-card{position:relative;text-align:left;background:linear-gradient(150deg,#1a293d,#121b29);border:1px solid var(--line);border-radius:13px;padding:13px;cursor:pointer;color:var(--text);min-width:0}.cookie-card:hover{border-color:var(--gold);transform:translateY(-2px)}.cookie-card .portrait{width:52px;height:52px;border-radius:14px;background:#2b405b;display:grid;place-items:center;font-size:27px;margin-bottom:9px}.cookie-card h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}.meta{font-size:11px;color:var(--muted);line-height:1.65}.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}.chip{font-size:10px;border-radius:20px;padding:3px 7px;background:#293b52;color:#c7d8ee}.rarity{color:var(--gold)}.empty{padding:30px 12px;text-align:center;color:var(--muted);border:1px dashed #3a4b61;border-radius:12px;margin-top:12px}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#05080ddd;padding:14px;overflow:auto;align-items:center;justify-content:center}.modal.show{display:flex}.modalbox{width:min(650px,100%);max-height:92vh;overflow:auto;background:#151f2e;border:1px solid #465a74;border-radius:17px;padding:17px}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.modalhead h3{margin:0}.close{border:0;border-radius:8px;padding:8px 11px;background:#2b3c53;color:white;cursor:pointer}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.detail-hero{display:flex;align-items:center;gap:13px;padding:14px;background:#1c2a3d;border-radius:12px;margin-top:13px}.detail-portrait{width:68px;height:68px;border-radius:16px;background:#304762;display:grid;place-items:center;font-size:34px;flex:none}.detail-hero h2{margin:0;font-size:20px}.detail-hero p{margin:3px 0 0;color:var(--muted);font-size:12px}.detail-section{margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.detail-section h4{margin:0 0 7px;color:var(--gold)}.detail-section p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.detail-table{display:grid;grid-template-columns:105px 1fr;gap:7px 10px;font-size:13px}.detail-table dt{color:var(--muted)}.detail-table dd{margin:0;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+@media(max-width:850px){.cookie-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,1fr)}.filters .search{grid-column:span 3}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{padding:0 12px}.top{align-items:flex-start}.brand{font-size:18px}nav{width:100%}nav button{padding:8px 9px}.stats{grid-template-columns:repeat(2,1fr)}.cookie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cookie-card{padding:10px}.filters{grid-template-columns:repeat(2,1fr)}.filters .search{grid-column:span 2}.formgrid{grid-template-columns:1fr}.hero{padding:21px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
-<div class="brand"><div class="logo">✦</div><div>크럼블 천하랩 <small style="display:block;font-size:10px;color:var(--muted);letter-spacing:2px">COOKIE RUN : CRUMBLE LAB</small></div></div>
-<nav id="nav">
-<button class="active" data-page="home">홈</button><button data-page="cookies">쿠키 도감</button><button data-page="teams">조합 추천</button><button data-page="stages">스테이지</button><button data-page="other">이면</button><button data-page="guild">길드 토벌전</button><button data-page="tools">계산 도구</button>
-</nav></div></header>
+  <div class="brand"><div class="logo">✦</div><div>크럼블 천하랩<small>COOKIE RUN : CRUMBLE LAB</small></div></div>
+  <nav id="nav">
+    <button class="active" data-page="home">홈</button><button data-page="cookies">쿠키 도감</button><button data-page="teams">조합 추천</button><button data-page="stages">스테이지</button><button data-page="other">이면</button><button data-page="guild">길드 토벌전</button><button data-page="tools">계산 도구</button>
+  </nav>
+</div></header>
 <main class="wrap">
 <section id="home" class="page active">
-<div class="hero"><div class="eyebrow">COMMUNITY DATABASE & STRATEGY LAB</div><h1>크럼블 공략의 모든 것,<br>천하랩에서 연구하다.</h1><p>쿠키 정보부터 조합 연구, 스테이지·이면 공략, 길드 토벌전 시뮬레이션까지. 함께 데이터를 쌓고 더 나은 공략을 찾아보세요.</p></div>
-<div class="stats"><div class="stat"><small>데이터베이스</small><strong>준비 중</strong></div><div class="stat"><small>스테이지 공략</small><strong>준비 중</strong></div><div class="stat"><small>추천 조합</small><strong>준비 중</strong></div><div class="stat"><small>토벌전 시뮬레이터</small><strong>베타</strong></div></div>
-<div class="section-head"><div><h2>천하랩 주요 기능</h2><p>카드를 선택해 해당 연구실로 이동할 수 있어요.</p></div></div>
-<div class="grid">
-<div class="card feature" data-go="cookies"><div class="ico">📚</div><h3>쿠키 도감</h3><p>쿠키별 능력치·스킬·역할·추천 세팅을 정리합니다.</p></div>
-<div class="card feature" data-go="teams"><div class="ico">🧩</div><h3>조합 연구소</h3><p>콘텐츠별 추천 파티와 조합 시너지를 확인합니다.</p></div>
-<div class="card feature" data-go="stages"><div class="ico">⚔️</div><h3>스테이지 공략</h3><p>권장 전투력과 보스 정보, 공략 메모를 관리합니다.</p></div>
-<div class="card feature" data-go="other"><div class="ico">🌀</div><h3>이면 공략</h3><p>이면별 권장 전투력·보스·추천 조합을 정리합니다.</p></div>
-<div class="card feature" data-go="guild"><div class="ico">🐉</div><h3>길드 토벌전</h3><p>가상 전투 조건으로 피해량을 비교하는 시뮬레이터입니다.</p></div>
-<div class="card feature" data-go="tools"><div class="ico">🧮</div><h3>계산 도구</h3><p>전투력·명중 등 계산기 기능을 확장할 공간입니다.</p></div>
-</div>
+  <div class="hero"><div class="eyebrow">COMMUNITY DATABASE & STRATEGY LAB</div><h1>크럼블 공략의 모든 것,<br>천하랩에서 연구하다.</h1><p>쿠키 정보부터 조합 연구, 스테이지·이면 공략, 길드 토벌전 시뮬레이션까지. 함께 데이터를 쌓고 더 나은 공략을 찾아보세요.</p></div>
+  <div class="stats"><div class="stat"><small>등록된 쿠키</small><strong id="homeCookieCount">31종</strong></div><div class="stat"><small>스테이지 기록</small><strong>준비 중</strong></div><div class="stat"><small>추천 조합</small><strong>준비 중</strong></div><div class="stat"><small>토벌 시뮬레이터</small><strong>베타</strong></div></div>
+  <div class="section-head"><div><h2>천하랩 주요 기능</h2><p>원하는 연구실을 선택하세요.</p></div></div>
+  <div class="grid">
+    <div class="feature" data-go="cookies"><div class="ico">📚</div><h3>쿠키 도감</h3><p>이름·등급·역할·속성·스킬을 검색하고 상세 정보를 확인합니다.</p></div>
+    <div class="feature" data-go="teams"><div class="ico">🧩</div><h3>조합 연구소</h3><p>콘텐츠별 추천 파티와 조합 시너지를 정리합니다.</p></div>
+    <div class="feature" data-go="stages"><div class="ico">⚔️</div><h3>스테이지 공략</h3><p>권장 전투력과 보스 정보를 관리합니다.</p></div>
+    <div class="feature" data-go="other"><div class="ico">🌀</div><h3>이면 공략</h3><p>이면별 권장 전투력·보스·추천 조합을 정리합니다.</p></div>
+    <div class="feature" data-go="guild"><div class="ico">🐉</div><h3>길드 토벌전</h3><p>입력값을 바꿔가며 기대 피해량을 비교합니다.</p></div>
+    <div class="feature" data-go="tools"><div class="ico">🧮</div><h3>계산 도구</h3><p>전투력 차이 등 간단한 계산을 지원합니다.</p></div>
+  </div>
 </section>
+
 <section id="cookies" class="page">
-<div class="section-head"><div><h2>쿠키 도감</h2><p>쿠키 데이터베이스 — 실제 게임 데이터 입력 전 기본 틀</p></div></div>
-<div class="panel"><div class="notice">현재 도감은 입력 구조만 마련된 상태입니다. 쿠키 이름·스킬·수치 등 검증된 데이터를 추가해야 정확한 검색이 가능합니다.</div><div class="formgrid"><div><label>쿠키 이름 검색</label><input id="cookieSearch" placeholder="쿠키 이름"></div><div><label>역할</label><select id="cookieRole"><option value="">전체 역할</option><option>공격형</option><option>방어형</option><option>지원형</option><option>회복형</option></select></div><div><label>속성</label><select><option>전체 속성</option><option>화염</option><option>물</option><option>대지</option><option>바람</option><option>빛</option><option>어둠</option></select></div></div><div class="result" id="cookieResult">등록된 쿠키 데이터가 없습니다. 검증된 데이터가 추가되면 이곳에 표시됩니다.</div></div>
+  <div class="section-head"><div><h2>쿠키 도감</h2><p>쿠키를 검색하고 전투 역할·속성·등급별로 분류하세요.</p></div></div>
+  <div class="panel">
+    <div class="notice">현재 내장된 쿠키는 확인 가능한 기본 데이터로 구성한 시작 목록입니다. 게임 업데이트나 번역 차이에 따라 정보가 달라질 수 있으므로, 미확인 정보는 상세 페이지에서 직접 보완하세요. 이 브라우저에 저장한 수정·추가 데이터는 아직 길드원과 자동 공유되지 않습니다.</div>
+    <div class="filters">
+      <div class="search"><label for="cookieSearch">쿠키 검색</label><input id="cookieSearch" type="search" placeholder="이름 또는 스킬명 검색"></div>
+      <div><label for="filterRarity">등급</label><select id="filterRarity"><option value="">전체 등급</option></select></div>
+      <div><label for="filterRole">전투 역할</label><select id="filterRole"><option value="">전체 역할</option><option value="돌격">돌격</option><option value="방어">방어</option><option value="사격">사격</option><option value="지원">지원</option></select></div>
+      <div><label for="filterElement">속성</label><select id="filterElement"><option value="">전체 속성</option><option>화염</option><option>물</option><option>풀</option><option>빛</option><option>어둠</option></select></div>
+      <div><label for="sortCookies">정렬</label><select id="sortCookies"><option value="rarity">등급순</option><option value="name">이름순</option><option value="role">역할순</option></select></div>
+    </div>
+    <div class="toolbar">
+      <div class="toolbar-left"><strong id="cookieCount">31 / 31 쿠키</strong><span class="muted" id="filterSummary">전체 쿠키</span></div>
+      <div class="toolbar-right"><button class="btn secondary" id="resetFilters">필터 초기화</button><button class="btn" id="addCookieBtn">＋ 쿠키 추가</button></div>
+    </div>
+    <div id="cookieList" class="cookie-grid"></div>
+  </div>
 </section>
-<section id="teams" class="page">
-<div class="section-head"><div><h2>조합 추천 연구소</h2><p>콘텐츠와 보유 쿠키에 맞는 파티를 구성하는 영역입니다.</p></div></div>
-<div class="panel"><div class="notice">추천 조합은 실제 쿠키 성능과 콘텐츠 기믹 데이터가 확보된 뒤 제공해야 합니다. 아래는 향후 필터 구조입니다.</div><div class="formgrid"><div><label>콘텐츠</label><select><option>일반 스테이지</option><option>이면</option><option>길드 토벌전</option><option>보스전</option></select></div><div><label>전략 유형</label><select><option>균형형</option><option>폭딜형</option><option>생존형</option><option>지속 피해형</option></select></div><div><label>보유 쿠키</label><input placeholder="쿠키 이름을 쉼표로 구분"></div></div><button class="btn" onclick="alert('쿠키 데이터와 조합 평가 기준이 등록되면 추천 기능이 작동합니다.')">조합 찾기</button></div>
-<div class="panel"><h3>조합 데이터 형식</h3><table><tr><th>항목</th><th>설명</th></tr><tr><td>추천 콘텐츠</td><td>스테이지 / 이면 / 토벌전</td></tr><tr><td>핵심 쿠키</td><td>조합의 중심 역할</td></tr><tr><td>대체 쿠키</td><td>보유 상황에 따른 교체 후보</td></tr><tr><td>운용 방법</td><td>스킬 순서 및 전투 운영</td></tr></table></div>
-</section>
-<section id="stages" class="page">
-<div class="section-head"><div><h2>스테이지 공략실</h2><p>스테이지별 권장 전투력과 보스 정보를 관리합니다.</p></div></div>
-<div class="panel"><div class="formgrid"><div><label>챕터</label><input id="stageChapter" type="number" min="1" placeholder="예: 1"></div><div><label>스테이지</label><input id="stageNo" type="number" min="1" placeholder="예: 1"></div><div><label>권장 전투력</label><input id="stagePower" placeholder="게임 내 표기값"></div></div><div class="formgrid" style="margin-top:13px"><div><label>보스 이름</label><input id="stageBoss" placeholder="보스 이름"></div><div><label>보스 특징</label><input id="stageTrait" placeholder="속성·패턴·기믹"></div><div><label>추천 조합</label><input id="stageTeam" placeholder="쿠키 이름"></div></div><button class="btn" onclick="addRecord('stage')">내 브라우저에 기록 추가</button><div id="stageRecords" class="result">아직 추가된 기록이 없습니다.</div><div class="notice">입력한 기록은 현재 브라우저에만 저장됩니다. 공식 게임 데이터와 자동 연동되지는 않습니다.</div></div>
-</section>
-<section id="other" class="page">
-<div class="section-head"><div><h2>이면 공략실</h2><p>이면 콘텐츠의 권장 전투력·보스·추천 조합을 기록합니다.</p></div></div>
-<div class="panel"><div class="formgrid"><div><label>이면 구역</label><input id="otherArea" placeholder="구역 이름"></div><div><label>단계</label><input id="otherNo" placeholder="단계"></div><div><label>권장 전투력</label><input id="otherPower" placeholder="게임 내 표기값"></div></div><div class="formgrid" style="margin-top:13px"><div><label>보스</label><input id="otherBoss" placeholder="보스 이름"></div><div><label>보스 기믹</label><input id="otherTrait" placeholder="주요 패턴"></div><div><label>추천 조합</label><input id="otherTeam" placeholder="쿠키 이름"></div></div><button class="btn" onclick="addRecord('other')">내 브라우저에 기록 추가</button><div id="otherRecords" class="result">아직 추가된 기록이 없습니다.</div></div>
-</section>
-<section id="guild" class="page">
-<div class="section-head"><div><h2>길드 토벌전 시뮬레이터</h2><p>입력한 가정값으로 피해량을 비교하는 초기 계산기입니다.</p></div></div>
-<div class="panel"><div class="notice">베타 시뮬레이터: 실제 게임의 방어력 공식·스킬 계수·버프 중첩 규칙이 확인되지 않았으므로 아래 계산은 단순 가정 모델입니다. 실제 기록과 대조해 보정해야 합니다.</div>
-<div class="formgrid"><div><label>쿠키 기본 공격력</label><input id="atk" type="number" min="0" value="100000"></div><div><label>스킬 계수 (%)</label><input id="ratio" type="number" min="0" value="300"></div><div><label>공격 횟수</label><input id="hits" type="number" min="1" value="10"></div><div><label>피해 증가 (%)</label><input id="bonus" type="number" value="0"></div><div><label>치명타 확률 (%)</label><input id="crit" type="number" min="0" max="100" value="20"></div><div><label>치명타 피해 배율 (%)</label><input id="critDmg" type="number" min="100" value="150"></div></div>
-<button class="btn" onclick="simulate()">예상 피해량 계산</button><div id="guildResult" class="result">전투 조건을 입력하고 계산을 눌러주세요.</div></div>
-</section>
-<section id="tools" class="page">
-<div class="section-head"><div><h2>계산 도구</h2><p>전투력·명중·피해량 등 분석 도구를 추가할 예정입니다.</p></div></div>
-<div class="panel"><h3>전투력 비교 메모</h3><div class="formgrid"><div><label>현재 전투력</label><input id="currentPower" type="number" placeholder="숫자 입력"></div><div><label>목표 전투력</label><input id="targetPower" type="number" placeholder="숫자 입력"></div><div><label>단위</label><select id="powerUnit"><option>원 단위 숫자</option><option>억 단위 숫자</option></select></div></div><button class="btn" onclick="powerDiff()">차이 계산</button><div id="powerResult" class="result">현재 전투력과 목표 전투력을 입력하세요.</div></div>
-</section>
+
+<section id="teams" class="page"><div class="section-head"><div><h2>조합 추천 연구소</h2><p>추천 조합은 검증된 전투 데이터가 쌓인 뒤 확장합니다.</p></div></div><div class="panel"><div class="notice">아직 추천 알고리즘과 공유 데이터베이스는 연결되지 않았습니다. 쿠키 도감의 데이터 구조를 먼저 안정화한 뒤 콘텐츠별 조합 추천을 추가할 예정입니다.</div></div></section>
+<section id="stages" class="page"><div class="section-head"><div><h2>스테이지 공략</h2><p>권장 전투력·보스·추천 조합 기록</p></div></div><div class="panel"><p class="muted">스테이지 데이터 입력 기능은 다음 개발 단계에서 연결합니다.</p></div></section>
+<section id="other" class="page"><div class="section-head"><div><h2>이면 공략</h2><p>이면 권장 전투력·보스·추천 조합 기록</p></div></div><div class="panel"><p class="muted">이면 데이터 입력 기능은 다음 개발 단계에서 연결합니다.</p></div></section>
+<section id="guild" class="page"><div class="section-head"><div><h2>길드 토벌전 시뮬레이션</h2><p>가정한 계수로 기대 피해량을 계산합니다.</p></div></div><div class="panel"><div class="notice">이 계산기는 단순 비교용이며 게임의 실제 피해 공식과 동일하다고 보장하지 않습니다.</div><div class="formgrid"><div><label>공격력</label><input id="atk" type="number" min="0" value="10000"></div><div><label>스킬 계수 (%)</label><input id="ratio" type="number" min="0" value="300"></div><div><label>타격 횟수</label><input id="hits" type="number" min="1" value="1"></div><div><label>추가 피해 증가 (%)</label><input id="bonus" type="number" min="0" value="0"></div><div><label>치명타 확률 (%)</label><input id="crit" type="number" min="0" max="100" value="20"></div><div><label>치명타 피해 배율 (%)</label><input id="critDmg" type="number" min="100" value="150"></div></div><button class="btn" id="simulateBtn">기대 피해량 계산</button><div class="panel" id="guildResult" style="margin-top:13px">값을 입력하고 계산을 눌러주세요.</div></div></section>
+<section id="tools" class="page"><div class="section-head"><div><h2>계산 도구</h2><p>현재 전투력과 목표 전투력의 차이를 계산합니다.</p></div></div><div class="panel"><div class="formgrid"><div><label>현재 전투력</label><input id="currentPower" type="number" min="0" value="100000"></div><div><label>목표 전투력</label><input id="targetPower" type="number" min="0" value="150000"></div></div><button class="btn" id="powerDiffBtn">차이 계산</button><div id="powerResult" class="panel" style="margin-top:13px">목표 전투력을 입력하세요.</div></div></section>
 </main>
+
+<div class="modal" id="cookieDetailModal" role="dialog" aria-modal="true" aria-labelledby="detailName">
+  <div class="modalbox"><div class="modalhead"><h3>쿠키 상세 정보</h3><button class="close" id="closeDetail">닫기 ✕</button></div><div id="cookieDetail"></div><div class="toolbar"><button class="btn secondary" id="editCookieBtn">정보 수정</button><button class="btn secondary" id="deleteCookieBtn">삭제</button></div></div>
+</div>
+<div class="modal" id="cookieEditModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="modalbox"><div class="modalhead"><h3 id="editTitle">쿠키 추가</h3><button class="close" id="closeEdit">닫기 ✕</button></div>
+  <form id="cookieForm">
+    <input type="hidden" id="editId">
+    <div class="formgrid">
+      <div><label for="cName">쿠키 이름 *</label><input id="cName" required maxlength="60" placeholder="게임 내 이름"></div>
+      <div><label for="cRarity">등급</label><select id="cRarity"><option value="">미확인</option><option>C</option><option>U</option><option>R</option><option>SR</option><option>SSR</option><option>SP</option><option>TSSR</option></select></div>
+      <div><label for="cRole">전투 역할</label><select id="cRole"><option value="">미확인</option><option>돌격</option><option>방어</option><option>사격</option><option>지원</option></select></div>
+      <div><label for="cElement">속성</label><select id="cElement"><option value="">미확인</option><option>화염</option><option>물</option><option>풀</option><option>빛</option><option>어둠</option></select></div>
+      <div><label for="cSkillName">스킬명</label><input id="cSkillName" maxlength="80"></div>
+      <div><label for="cPortrait">아이콘 문자(선택)</label><input id="cPortrait" maxlength="4" placeholder="🍪"></div>
+    </div>
+    <div style="margin-top:10px"><label for="cSkill">스킬 설명</label><textarea id="cSkill" rows="3"></textarea></div>
+    <div style="margin-top:10px"><label for="cNotes">메모 / 추천 세팅</label><textarea id="cNotes" rows="3"></textarea></div>
+    <div class="toolbar"><button class="btn" type="submit">저장</button><button class="btn secondary" type="button" id="cancelEdit">취소</button></div>
+  </form></div>
+</div>
 <footer><div class="wrap">크럼블 천하랩 · 비공식 팬 제작 프로젝트 · 게임 데이터와 상표의 권리는 각 권리자에게 있습니다.</div></footer>
+
 <script>
-const pages=[...document.querySelectorAll('.page')], nav=[...document.querySelectorAll('nav button')];
-function go(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
-document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>go(x.dataset.go)));
-function getRecords(k){try{return JSON.parse(localStorage.getItem('chlab_'+k)||'[]')}catch(e){return []}}
-function addRecord(k){
- let ids=k==='stage'?['stageChapter','stageNo','stagePower','stageBoss','stageTrait','stageTeam']:['otherArea','otherNo','otherPower','otherBoss','otherTrait','otherTeam'];
- let vals=ids.map(id=>document.getElementById(id).value.trim());
- if(vals.some(v=>!v)){alert('모든 항목을 입력해 주세요.');return}
- let list=getRecords(k);list.push(vals);localStorage.setItem('chlab_'+k,JSON.stringify(list));renderRecords(k);
+"use strict";
+const $ = id => document.getElementById(id);
+const pages = [...document.querySelectorAll(".page")];
+const navButtons = [...document.querySelectorAll("nav button")];
+function go(pageId){
+  pages.forEach(p=>p.classList.toggle("active",p.id===pageId));
+  navButtons.forEach(b=>b.classList.toggle("active",b.dataset.page===pageId));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function renderRecords(k){let el=document.getElementById(k==='stage'?'stageRecords':'otherRecords'),list=getRecords(k);if(!list.length){el.textContent='아직 추가된 기록이 없습니다.';return}
- el.innerHTML='<table><tr>'+ (k==='stage'?['챕터','스테이지','권장 전투력','보스','특징','추천 조합']:['구역','단계','권장 전투력','보스','기믹','추천 조합']).map(x=>'<th>'+x+'</th>').join('')+'</tr>'+list.map(r=>'<tr>'+r.map(v=>'<td>'+escapeHtml(v)+'</td>').join('')+'</tr>').join('')+'</table>'}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function simulate(){let a=+atk.value,r=+ratio.value/100,h=+hits.value,b=+bonus.value/100,c=+crit.value/100,cd=+critDmg.value/100;if([a,r,h,b,c,cd].some(x=>!Number.isFinite(x))||a<0||h<1||c<0||c>1){guildResult.textContent='입력값을 확인해 주세요.';return}let base=a*r*h*(1+b),expected=base*(1+c*(cd-1));guildResult.innerHTML='<strong>단순 기대 피해량: '+Math.round(expected).toLocaleString('ko-KR')+'</strong><p class="muted">일반 피해 기준 '+Math.round(base).toLocaleString('ko-KR')+' · 치명타 기대값 반영 · 실제 게임 공식과 다를 수 있습니다.</p>'}
-function powerDiff(){let a=+currentPower.value,b=+targetPower.value;if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0){powerResult.textContent='전투력을 올바르게 입력하세요.';return}let d=b-a;powerResult.innerHTML=d>0?'목표까지 <strong>'+d.toLocaleString('ko-KR')+'</strong> 만큼 더 필요합니다.':d<0?'목표보다 <strong>'+(-d).toLocaleString('ko-KR')+'</strong> 높습니다.':'목표 전투력에 도달했습니다.'}
-renderRecords('stage');renderRecords('other');
+navButtons.forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(el=>el.addEventListener("click",()=>go(el.dataset.go)));
+
+const starterCookies = [
+ {id:"c-strawberry",name:"딸기맛 쿠키",rarity:"C",role:"돌격",element:"화염",skillName:"Stay Away",skill:"막대사탕을 휘둘러 주변 적에게 피해를 줍니다.",portrait:"🍓"},
+ {id:"c-muscle",name:"근육맛 쿠키",rarity:"C",role:"방어",element:"어둠",skillName:"Muscle King Power",skill:"전방으로 돌진해 경로상의 적에게 피해를 주고, 마지막에 어퍼컷으로 적을 공중에 띄웁니다.",portrait:"💪"},
+ {id:"c-ninja",name:"닌자맛 쿠키",rarity:"C",role:"사격",element:"어둠",skillName:"Swift Strike",skill:"여러 개의 수리검을 던져 적에게 피해를 줍니다.",portrait:"🥷"},
+ {id:"c-wizard",name:"마법사맛 쿠키",rarity:"C",role:"사격",element:"빛",skillName:"Magic Storm",skill:"번개를 소환해 적에게 피해를 줍니다.",portrait:"🪄"},
+ {id:"c-skater",name:"보더맛 쿠키",rarity:"C",role:"돌격",element:"물",skillName:"Rolling Faster",skill:"전방으로 돌진해 경로상의 적에게 피해를 줍니다.",portrait:"🛹"},
+ {id:"c-gingerbrave",name:"용감한 쿠키",rarity:"C",role:"돌격",element:"화염",skillName:"Brave Dash",skill:"용감하게 돌진해 경로상의 적을 밀쳐내고 피해를 줍니다.",portrait:"🍪"},
+ {id:"c-gingerbright",name:"명랑한 쿠키",rarity:"C",role:"돌격",element:"빛",skillName:"Jolly Candy",skill:"사탕을 휘둘러 적에게 피해를 주고 공격력을 감소시킵니다.",portrait:"🍬"},
+ {id:"c-bluebird",name:"블루베리 새",rarity:"C",role:"지원",element:"물",skillName:"Blueberry Bird Wish Delivery",skill:"체력이 낮은 아군을 회복시키고 방어력을 증가시킵니다.",portrait:"🐦"},
+ {id:"c-gnome",name:"설탕 노움",rarity:"C",role:"돌격",element:"풀",skillName:"Hammer of Revolution",skill:"쿠키 하우스를 소환해 폭발시키며 전방의 적에게 피해를 줍니다.",portrait:"🔨"},
+ {id:"u-cheerleader",name:"치어리더맛 쿠키",rarity:"U",role:"지원",element:"물",skillName:"Cheering You On!",skill:"치어리더를 소환해 적에게 피해를 주고 아군에게 지속 시간 시너지를 부여합니다.",portrait:"📣"},
+ {id:"u-coffee",name:"커피맛 쿠키",rarity:"U",role:"지원",element:"물",skillName:"Care for Some Coffee?",skill:"아군의 명중을 높이고 지속 시간 시너지를 부여합니다.",portrait:"☕"},
+ {id:"u-zombie",name:"좀비맛 쿠키",rarity:"U",role:"방어",element:"풀",skillName:"Braiiiiins",skill:"전방으로 돌진해 적에게 피해를 줍니다. 아군이 남아 있으면 한 번 부활합니다.",portrait:"🧟"},
+ {id:"u-princess",name:"공주맛 쿠키",rarity:"U",role:"돌격",element:"화염",skillName:"Royal Swing",skill:"지팡이를 휘둘러 전방의 적에게 피해를 줍니다.",portrait:"👑"},
+ {id:"u-knight",name:"기사맛 쿠키",rarity:"U",role:"방어",element:"빛",skillName:"Cavalry Charge",skill:"검을 휘둘러 주변 적에게 피해를 주고 근처 아군에게 사거리 시너지를 부여합니다.",portrait:"🛡️"},
+ {id:"u-angel",name:"천사맛 쿠키",rarity:"U",role:"지원",element:"빛",skillName:"Celestial Light",skill:"체력이 낮은 아군을 회복시키고 받는 피해를 감소시킵니다.",portrait:"😇"},
+ {id:"u-gumball",name:"버블껌맛 쿠키",rarity:"U",role:"방어",element:"물",skillName:"Gumball Cannon",skill:"껌탄을 발사해 범위 피해를 주고 적의 이동 속도를 감소시킵니다.",portrait:"🫧"},
+ {id:"u-onion",name:"양파맛 쿠키",rarity:"U",role:"지원",element:"어둠",skillName:"Unstoppable Tears",skill:"눈물로 범위를 장악해 주변 적에게 피해를 주고 공격력을 감소시킵니다.",portrait:"🧅"},
+ {id:"u-devil",name:"악마맛 쿠키",rarity:"U",role:"사격",element:"어둠",skillName:"Candy Fork Toss",skill:"창을 던져 적에게 피해를 주고 방어력을 감소시킵니다.",portrait:"😈"},
+ {id:"u-redpepper",name:"홍고추맛 쿠키",rarity:"U",role:"돌격",element:"화염",skillName:"Burning Spirit",skill:"적을 걷어차 피해를 주며 주변에 추가 피해를 줍니다.",portrait:"🌶️"},
+ {id:"sr-witchberry",name:"위치베리맛 쿠키",rarity:"SR",role:"사격",element:"어둠",skillName:"Feline Ruckus",skill:"주변에 블록을 회전시켜 근처 적에게 피해를 줍니다.",portrait:"🫐"},
+ {id:"sr-lime",name:"라임맛 쿠키",rarity:"SR",role:"지원",element:"물",skillName:"Beach Ball Surprise",skill:"비치볼을 던져 피해를 주고 아군을 회복시키며 치명타 확률과 연쇄 시너지를 부여합니다.",portrait:"🍋"},
+ {id:"ssr-vampire",name:"뱀파이어맛 쿠키",rarity:"SSR",role:"돌격",element:"화염",skillName:"Vampirism",skill:"주스를 던져 피해를 줍니다. 박쥐로 변신해 공격력이 높은 적을 공격하고 명중을 감소시킵니다.",portrait:"🦇"},
+ {id:"ssr-espresso",name:"에스프레소맛 쿠키",rarity:"SSR",role:"사격",element:"풀",skillName:"Grinding",skill:"커피 원두와 회오리 칼날, 블랙홀을 활용해 적에게 연속 피해를 줍니다.",portrait:"☕"},
+ {id:"ssr-ion",name:"이온맛 쿠키로봇",rarity:"SSR",role:"방어",element:"물",skillName:"Ion Shield",skill:"돌진하며 자신과 체력이 낮은 아군에게 보호막을 부여하고, 변신 후 모든 아군의 보호막과 피해 감소를 지원합니다.",portrait:"🤖"},
+ {id:"ssr-shortcake",name:"딸기생크림맛 쿠키",rarity:"SSR",role:"돌격",element:"풀",skillName:"Giant Cake Hound",skill:"케이크 들개를 소환해 아군의 이동 속도를 높이고 관통 시너지를 부여한 뒤 돌진 공격을 합니다.",portrait:"🍰"},
+ {id:"ssr-cakehound",name:"이름 없는 케이크 들개",rarity:"SSR",role:"방어",element:"화염",skillName:"Giant Flame Slash",skill:"검을 휘둘러 주변 적을 밀쳐내고 피해를 주며 근처 아군이 받는 피해를 감소시킵니다.",portrait:"🐶"},
+ {id:"ssr-skatingqueen",name:"스케이팅 여왕 쿠키",rarity:"SSR",role:"돌격",element:"물",skillName:"A Perfect Performance",skill:"얼음 위를 회전하며 돌진 피해를 주고 방어력을 높입니다. 길드 정복전에서 아군에게 보스 피해 증가 효과를 부여합니다.",portrait:"⛸️"},
+ {id:"ssr-cherrycola",name:"체리콜라맛 쿠키",rarity:"SSR",role:"돌격",element:"물",skillName:"Tart Cherry Slash",skill:"검을 휘둘러 피해를 주며, 반복 공격 후 공격력이 높은 적에게 돌진해 추가 피해를 줍니다.",portrait:"🍒"},
+ {id:"t-oven",name:"오븐방랑자 쿠키",rarity:"TSSR",role:"돌격",element:"화염",skillName:"Brave Slash",skill:"불꽃 검술로 피해를 주고 공격력이 높은 적에게 돌진합니다. 돌진 후 지면을 폭발시켜 주변에 피해를 줍니다.",portrait:"🔥"},
+ {id:"t-wind",name:"바람궁수 쿠키",rarity:"TSSR",role:"사격",element:"풀",skillName:"Last Wind",skill:"질풍의 화살과 마지막 날개를 발사해 직선상의 적에게 피해를 줍니다.",portrait:"🏹"},
+ {id:"t-bright",name:"브라이트시커 쿠키",rarity:"TSSR",role:"사격",element:"빛",skillName:"Satellite Shock",skill:"빛을 발산해 피해를 주고 막대사탕 드론을 소환해 레이저와 충격파로 공격합니다.",portrait:"✨"}
+];
+const COOKIE_KEY="cheonha_cookie_db_v2";
+let cookies=[], selectedId=null;
+const rarityOrder={TSSR:0,SP:1,SSR:2,SR:3,R:4,U:5,C:6};
+function loadCookies(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(COOKIE_KEY)||"null");
+    if(Array.isArray(saved)){cookies=saved;return;}
+    // 이전 프로토타입(chlab_cookies_v1)에 사용자가 직접 추가한 쿠키가 있으면 새 구조로 옮깁니다.
+    const legacy=JSON.parse(localStorage.getItem("chlab_cookies_v1")||"[]");
+    const migrated=Array.isArray(legacy)?legacy.map(c=>({...c,skillName:c.skillName||"",portrait:c.portrait||"🍪",skill:c.skill||"",notes:c.notes||""})):[];
+    const starter=starterCookies.map(c=>({...c}));
+    const known=new Set(starter.map(c=>c.id));
+    cookies=starter.concat(migrated.filter(c=>c&&c.id&&!known.has(c.id)));
+    if(migrated.length)localStorage.setItem(COOKIE_KEY,JSON.stringify(cookies));
+  }catch(e){cookies=starterCookies.map(c=>({...c}));}
+}
+function persistCookies(){localStorage.setItem(COOKIE_KEY,JSON.stringify(cookies));renderCookies();updateHomeCount();}
+function updateHomeCount(){$("homeCookieCount").textContent=cookies.length+"종";}
+function initRarityFilter(){
+  const select=$("filterRarity");
+  ["TSSR","SP","SSR","SR","R","U","C"].forEach(r=>{const o=document.createElement("option");o.value=r;o.textContent=r;select.appendChild(o);});
+}
+function esc(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function renderCookies(){
+  const query=$("cookieSearch").value.trim().toLocaleLowerCase();
+  const rarity=$("filterRarity").value,role=$("filterRole").value,element=$("filterElement").value,sort=$("sortCookies").value;
+  let list=cookies.filter(c=>{
+    const hay=[c.name,c.skillName,c.skill,c.notes].join(" ").toLocaleLowerCase();
+    return (!query||hay.includes(query))&&(!rarity||c.rarity===rarity)&&(!role||c.role===role)&&(!element||c.element===element);
+  });
+  list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name,"ko"):sort==="role"?(a.role||"").localeCompare(b.role||"","ko")||a.name.localeCompare(b.name,"ko"):(rarityOrder[a.rarity]??99)-(rarityOrder[b.rarity]??99)||a.name.localeCompare(b.name,"ko"));
+  $("cookieCount").textContent=`${list.length} / ${cookies.length} 쿠키`;
+  $("filterSummary").textContent=query||rarity||role||element?"필터 적용 중":"전체 쿠키";
+  const root=$("cookieList");
+  if(!list.length){root.className="empty";root.textContent="조건에 맞는 쿠키가 없습니다. 검색어나 필터를 바꿔보세요.";return;}
+  root.className="cookie-grid";
+  root.innerHTML=list.map(c=>`<button type="button" class="cookie-card" data-id="${esc(c.id)}"><div class="portrait">${esc(c.portrait||"🍪")}</div><h3>${esc(c.name)}</h3><div class="meta"><span class="rarity">${esc(c.rarity||"등급 미확인")}</span> · ${esc(c.role||"역할 미확인")}<br>${esc(c.element||"속성 미확인")} 속성</div><div class="chips"><span class="chip">${esc(c.skillName||"스킬 미등록")}</span></div></button>`).join("");
+  root.querySelectorAll("[data-id]").forEach(btn=>btn.addEventListener("click",()=>showDetail(btn.dataset.id)));
+}
+function showDetail(id){
+  const c=cookies.find(x=>x.id===id);if(!c)return;selectedId=id;
+  $("cookieDetail").innerHTML=`<div class="detail-hero"><div class="detail-portrait">${esc(c.portrait||"🍪")}</div><div><h2 id="detailName">${esc(c.name)}</h2><p>${esc(c.rarity||"등급 미확인")} · ${esc(c.role||"역할 미확인")} · ${esc(c.element||"속성 미확인")}</p></div></div>
+  <div class="detail-section"><h4>기본 정보</h4><dl class="detail-table"><dt>등급</dt><dd>${esc(c.rarity||"미확인")}</dd><dt>전투 역할</dt><dd>${esc(c.role||"미확인")}</dd><dt>속성</dt><dd>${esc(c.element||"미확인")}</dd></dl></div>
+  <div class="detail-section"><h4>스킬 · ${esc(c.skillName||"이름 미등록")}</h4><p>${esc(c.skill||"아직 스킬 설명이 등록되지 않았습니다.")}</p></div>
+  <div class="detail-section"><h4>연구 메모</h4><p>${esc(c.notes||"아직 등록된 메모가 없습니다.")}</p></div>`;
+  $("cookieDetailModal").classList.add("show");
+}
+function openEditor(cookie=null){
+  $("cookieForm").reset();$("editId").value=cookie?.id||"";$("editTitle").textContent=cookie?"쿠키 정보 수정":"쿠키 추가";
+  if(cookie){$("cName").value=cookie.name||"";$("cRarity").value=cookie.rarity||"";$("cRole").value=cookie.role||"";$("cElement").value=cookie.element||"";$("cSkillName").value=cookie.skillName||"";$("cPortrait").value=cookie.portrait||"";$("cSkill").value=cookie.skill||"";$("cNotes").value=cookie.notes||"";}
+  $("cookieEditModal").classList.add("show");
+}
+function closeModal(id){$(id).classList.remove("show");}
+$("cookieSearch").addEventListener("input",renderCookies);
+["filterRarity","filterRole","filterElement","sortCookies"].forEach(id=>$(id).addEventListener("change",renderCookies));
+$("resetFilters").addEventListener("click",()=>{["cookieSearch","filterRarity","filterRole","filterElement"].forEach(id=>$(id).value="");$("sortCookies").value="rarity";renderCookies();});
+$("addCookieBtn").addEventListener("click",()=>openEditor());
+$("closeDetail").addEventListener("click",()=>closeModal("cookieDetailModal"));
+$("closeEdit").addEventListener("click",()=>closeModal("cookieEditModal"));
+$("cancelEdit").addEventListener("click",()=>closeModal("cookieEditModal"));
+$("editCookieBtn").addEventListener("click",()=>{const c=cookies.find(x=>x.id===selectedId);closeModal("cookieDetailModal");if(c)openEditor(c);});
+$("deleteCookieBtn").addEventListener("click",()=>{if(!selectedId)return;if(!confirm("이 쿠키 정보를 삭제할까요?"))return;cookies=cookies.filter(c=>c.id!==selectedId);selectedId=null;persistCookies();closeModal("cookieDetailModal");});
+$("cookieForm").addEventListener("submit",event=>{
+  event.preventDefault();const name=$("cName").value.trim();if(!name)return;
+  const id=$("editId").value||("custom-"+Date.now());
+  const item={id,name,rarity:$("cRarity").value,role:$("cRole").value,element:$("cElement").value,skillName:$("cSkillName").value.trim(),portrait:$("cPortrait").value.trim()||"🍪",skill:$("cSkill").value.trim(),notes:$("cNotes").value.trim()};
+  const index=cookies.findIndex(c=>c.id===id);if(index>=0)cookies[index]=item;else cookies.push(item);
+  persistCookies();closeModal("cookieEditModal");
+});
+["cookieDetailModal","cookieEditModal"].forEach(id=>$(id).addEventListener("click",e=>{if(e.target.id===id)closeModal(id);}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal("cookieDetailModal");closeModal("cookieEditModal");}});
+
+$("simulateBtn").addEventListener("click",()=>{
+  const attack=Number($("atk").value),ratio=Number($("ratio").value)/100,hits=Number($("hits").value),bonus=Number($("bonus").value)/100,crit=Number($("crit").value)/100,critDmg=Number($("critDmg").value)/100;
+  if(![attack,ratio,hits,bonus,crit,critDmg].every(Number.isFinite)||attack<0||ratio<0||hits<1||bonus<0||crit<0||crit>1||critDmg<1){$("guildResult").textContent="입력값을 확인해 주세요.";return;}
+  const normal=attack*ratio*hits*(1+bonus),expected=normal*(1+crit*(critDmg-1));
+  $("guildResult").innerHTML=`<strong>단순 기대 피해량: ${Math.round(expected).toLocaleString("ko-KR")}</strong><p class="muted">치명타 미반영 ${Math.round(normal).toLocaleString("ko-KR")} · 치명타 기대값 반영 · 실제 게임 공식과 다를 수 있습니다.</p>`;
+});
+$("powerDiffBtn").addEventListener("click",()=>{
+  const current=Number($("currentPower").value),target=Number($("targetPower").value);
+  if(!Number.isFinite(current)||!Number.isFinite(target)||current<0||target<0){$("powerResult").textContent="전투력을 올바르게 입력하세요.";return;}
+  const diff=target-current;
+  $("powerResult").textContent=diff>0?`목표까지 ${diff.toLocaleString("ko-KR")} 더 필요합니다.`:diff<0?`목표보다 ${(-diff).toLocaleString("ko-KR")} 높습니다.`:"목표 전투력에 도달했습니다.";
+});
+loadCookies();initRarityFilter();renderCookies();updateHomeCount();
 </script>
 </body></html>
